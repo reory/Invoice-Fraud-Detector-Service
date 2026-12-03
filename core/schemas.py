@@ -4,6 +4,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class InvoiceModel(BaseModel):
+    """Define invoice data used by the fraud detection pipeline."""
+
     model_config = ConfigDict(from_attributes=True, populate_by_name=True)
 
     # --- Standard Fields ---
@@ -16,7 +18,7 @@ class InvoiceModel(BaseModel):
     submitted_by: str  # User ID (e.g., "UK-3245")
     is_duplicate: bool = False
 
-    # --- Categorization ---
+    # --- Categorisation ---
     # 'Utilities', 'Software', etc.
     category: str
     category_note: str | None = None

@@ -20,13 +20,12 @@ An end-to-end Machine Learning service that detects fraudulent invoices using **
 ## 📑 Table of Contents
 
 - [Why This Project Exists](#-why-this-project-exists)
-- [Problem](#️-problem)
-- [Solution](#-solution)
+- [Demo Of The App In Action](#-demo)
 - [Screenshots](#-screenshots)
 - [Project Structure](#-project-structure)
 - [Setup Instructions](#️-setup-instructions)
-- [Run The Pipeline](#run-the-pipeline-sequence-is-important)
-- [How To Use The Dashborad](#️-how-to-use-the-dashboard)
+- [Run The Pipeline](#-run-the-pipeline-sequence-is-important)
+- [How To Use The Dashborad](#️️-how-to-use-the-dashboard)
 - [Interactive Features](#-interactive-features)
 - [Tech Stack](#-tech-stack)
 - [Testing](#-testing)
@@ -39,15 +38,21 @@ An end-to-end Machine Learning service that detects fraudulent invoices using **
 
 This project was created to explore machine learning-based fraud detection using synthetic invoice datasets. The aim is to demonstrate a complete fraud analysis workflow, from data generation and model training through to real-time prediction and dashboard visualisation.
 
----
-
-## 🕵🏼‍♀️ Problem
+### 🕵🏼‍♀️ Problem
 
 Invoice fraud can be difficult to detect manually when processing large volumes of financial records. Suspicious vendors, unusual payment values, and anomalous transaction patterns can be overlooked.
 
-## ✅ Solution
+### ✅ Solution
 
 This project uses machine learning to identify potentially fraudulent invoices, providing a simple dashboard that allows users to assess risk scores and explore analysis results in real time.
+
+---
+
+## 🎥 Demo
+
+A short walkthrough of the fraud detection workflow, from invoice submission to real-time risk scoring.
+
+▶️[Watch the demo](https://github.com/user-attachments/assets/0df930d6-27d4-45c3-99c5-3d95222725eb)
 
 ---
 
@@ -88,53 +93,59 @@ This project uses machine learning to identify potentially fraudulent invoices, 
 
 ## 📁 Project Structure
 
+<details>
+    <summary>click here</summary>
+
 ```text
 Invoice_fraud_detector_service
 ├── core/
-│   ├── __init__.py
-│   ├── explainer.py
-│   ├── generator.py
-│   ├── schemas.py
-│   └── trainer.py
+│   ├── __init__.py          # Core package
+│   ├── explainer.py         # Fraud prediction explanations
+│   ├── generator.py         # Synthetic invoice generator
+│   ├── schemas.py           # Pydantic data models
+│   └── trainer.py           # Model training pipeline
 ├── data/
-│   └── __init__.py
+│   └── __init__.py          # Dataset package
 ├── lib/
 │   ├── bindings/
-│   │   └── utils.js
+│   │   └── utils.js         # Dashboard helper functions
 │   ├── tom-select/
-│   │   ├── tom-select.complete.min.js
-│   │   └── tom-select.css
+│   │   ├── tom-select.complete.min.js  # Enhanced select component
+│   │   └── tom-select.css              # Component styling
 │   └── vis-9.1.2/
-│       ├── vis-network.css
-│       └── vis-network.min.js
+│       ├── vis-network.css             # Network visualisation styles
+│       └── vis-network.min.js          # Network visualisation library
 ├── models/
-│   ├── __init__.py
-│   └── fraud_model.json
+│   ├── __init__.py          # Models package
+│   └── fraud_model.json     # Serialized XGBoost model
 ├── screenshots/
-│   ├── dashboard_22.png
-│   ├── dashboard_31.png
-│   └── dashboard_43.png
+│   ├── dashboard_22.png     # High-risk example
+│   ├── dashboard_31.png     # Main dashboard
+│   └── dashboard_43.png     # Low-risk example
 ├── templates/
-│   └── index.html
+│   └── index.html           # Dashboard template
 ├── tests/
-│   ├── __init__.py
-│   ├── test_app.py
-│   ├── test_generator.py
-│   └── test_routes.py
-├── .gitignore
-├── app.py
-├── CONTRIBUTING.md
-├── demo.mp4
-├── pytest.ini
-├── README.md
-└── requirements.txt
+│   ├── __init__.py          # Test package
+|   ├── conftest.py          # Test config file
+│   ├── test_app.py          # Application tests
+│   ├── test_generator.py    # Data generation tests
+│   └── test_routes.py       # API route tests
+├── .gitignore               # Git ignore rules
+├── app.py                   # Flask application entry point
+├── CONTRIBUTING.md          # Contribution guidelines
+├── pyproject.toml           # Project configuration
+├── uv.lock                  # Locked dependencies
+├── LICENSE.md               # MIT licence
+└── README.md                # Project documentation
 ```
+
+</details>
 
 ---
 
 ## 🛠️ Setup Instructions
 
-### 📦 Clone the Repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/reory/Invoice-Fraud-Detector-Service.git
@@ -144,15 +155,22 @@ cd Invoice-Fraud-Detector-Service
 ### Create a Virtual Environment
 
 ```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+uv venv .venv
+source .venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
 ### Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
+
+### Install Development Dependencies
+
+```bash
+uv sync --group dev
+```
+- This installs the testing tools such as Pytest and Coverage.
 
 ---
 
@@ -162,19 +180,22 @@ You must run these in order to create the **"brain"** for the app:
 
 - Generate Data:
 (Creates 500-row fake_invoices.csv)
+
 ```bash
-python core/generator.py
+uv run python core/generator.py
 ``` 
 
 - Train AI:
 (Trains the model and saves .pkl files) 
+
 ```bash
-python core/trainer.py
+uv run python core/trainer.py
 ```
 
-- Start Service: 
+- Start Service:
+
 ```bash
-python app.py
+uv run python app.py
 ``` 
 - (Launches the dashboard at http://127.0.0.1:5000)
 
@@ -211,33 +232,44 @@ fraudulent or not.
 
 ## ✨ Interactive Features
 
+<details>
+    <summary>click here</summary>
+
 - **🎲 One-Click Demo:** Use the "Load Random Sample" button to automatically pull a real record from the dataset. This allows you to quickly test both fraudulent and legitimate scenarios without manual entry.
 - **📈 Live Risk Gauge:** The dashboard features a dynamic SVG/CSS needle that reflects the AI's confidence score in real-time.
 - **📜 Audit Log:** Every analysis is saved to a session log, allowing you to compare different vendors and risk profiles side-by-side.
+
+</details>
 
 ---
 
 ## 💻 Tech Stack
 
-- Backend: Pydantic, Joblib, Pandas, Faker
+- **Backend:** Pydantic, Joblib, Pandas, Faker
 
-- Machine Learning: XGBoost, Scikit-learn, Imbalanced-learn (SMOTE)
+- **Machine Learning:** XGBoost, Scikit-learn, Imbalanced-learn (SMOTE)
 
-- Frontend: Flask, HTML5/CSS3 (Animated Gauge), JavaScript (Fetch API)
+- **Tooling:** UV, Pytest, Pytest-Cov
+
+- **Frontend:** Flask, HTML5/CSS3 (Animated Gauge), JavaScript (Fetch API)
 
 ---
 
 ## 🧪 Testing
 
-This project includes a comprehensive test suite to ensure the data generator and AI API are perfectly synced. Run them with:
+This project includes a comprehensive test suite to ensure the data generator and AI API are perfectly synced. 
+- Run them with:
 
 ```bash
-pytest
+uv run pytest
 ```
 
 ---
 
 ## 📝 Notes
+
+<details>
+    <summary>click here</summary>
 
 - Data Privacy: This project uses synthetic data generated by Faker. No real invoice data is included or required to run the demo.
 
@@ -245,18 +277,24 @@ pytest
 
 - CORS: Ensure Flask-CORS is active if you plan to host the frontend and backend on different ports.
 
+- Dependency Management: This project uses UV and pyproject.toml for reproducible dependency management. The uv.lock file should be committed to source control.
+
+</details>
+
 ---
 
 ## 🛣️ Roadmap Features
 
-- [ ] Batch invoice processing
-- [ ] CSV and PDF exports
-- [ ] Downloadable audit reports
 - [ ] Confidence score explanations
+- [ ] SHAP explainability visualisations
+- [ ] Feature importance visualisation
+- [ ] Vendor risk profiling
+- [ ] Downloadable audit reports
+- [ ] CSV exports
+- [ ] PDF exports
+- [ ] Batch invoice processing
 - [ ] Email alert notifications
 - [ ] User authentication
-- [ ] Vendor risk profiling
-- [ ] Feature importance visualisation
 - [ ] Real-time streaming inference
 - [ ] Model drift monitoring
 - [ ] Rust-accelerated data generation

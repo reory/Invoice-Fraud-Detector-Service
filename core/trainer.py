@@ -33,8 +33,8 @@ def trainModel():
 
     # Sync Check: Feature Engineering (Date & PO)
     df["invoice_date"] = pd.to_datetime(df["invoice_date"])
-    df["day_of_week"] = df["invoice_date"].dt.dayofweek  # type:ignore
-    df["month"] = df["invoice_date"].dt.month  # type:ignore
+    df["day_of_week"] = df["invoice_date"].dt.dayofweek
+    df["month"] = df["invoice_date"].dt.month
 
     # Transformation: Check if po_number has a value (1) or is empty (0)
     df["has_po"] = df["po_number"].notnull().astype(int)
@@ -77,7 +77,7 @@ def trainModel():
         X_res, y_res, test_size=0.2, random_state=42, stratify=y_res
     )
 
-    # max_depth=3 is better for small datasets to prevent overfitting (memorization)
+    # max_depth=3 is better for small datasets to prevent overfitting (memorisation)
     base_model = XGBClassifier(
         n_estimators=50, 
         learning_rate=0.05, 

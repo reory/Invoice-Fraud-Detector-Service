@@ -11,6 +11,7 @@ def client():
     with app.test_client() as client:
         yield client
 
+
 def test_high_risk_logic(client):
     """
     Define a test function to check the 
@@ -44,6 +45,7 @@ def test_high_risk_logic(client):
     assert response.status_code == 200
     assert conf_value > 50
     assert data.get('is_fraud') is True
+
 
 def test_predict_route_status(client):
     """Test the predict route to ensure it returns the correct status."""

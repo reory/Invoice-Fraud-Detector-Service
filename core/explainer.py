@@ -58,7 +58,7 @@ def explain_prediction(input_features_df):
 
         if booster is None:
             logger.warning(
-                "MODEL object does not expose a recognized booster structure."
+                "MODEL object does not expose a recognised booster structure."
             )
             return ["High Fraud Risk Indicators Present"]
 

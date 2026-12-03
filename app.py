@@ -1,6 +1,6 @@
 import logging
 import threading
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import joblib
 import pandas as pd
@@ -139,7 +139,7 @@ def predict():
 
         # AUDIT LOG ENTRY CREATION
         audit_entry = {
-            "timestamp": datetime.now(timezone.utc).strftime("%H:%M:%S"),
+            "timestamp": datetime.now(UTC).strftime("%H:%M:%S"),
             "invoice_id": invoice.invoice_id,
             "vendor_name": invoice.vendor_name,
             "amount": f"£{float(invoice.amount):,.2f}",

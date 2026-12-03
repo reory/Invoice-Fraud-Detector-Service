@@ -1,5 +1,6 @@
 import sys
 from pathlib import Path
+from typing import Any
 
 # Add project root directory to sys.path
 root_dir = Path(__file__).resolve().parent.parent
@@ -13,7 +14,7 @@ from faker import Faker
 
 from core.schemas import InvoiceModel
 
-# Initialize Faker library to generate realistic synthetic data
+# Initialise Faker library to generate realistic synthetic data
 fake = Faker()
 Faker.seed(42)
 random.seed(42)
@@ -69,8 +70,8 @@ def generate_data(n=500):
             is_duplicate = random.random() < 0.04
             po = None if random.random() < 0.15 else po
 
-        # Build dictionary (matching your schemas.py expectations)
-        invoice_data = {
+        # Build dictionary (matching schemas.py expectations)
+        invoice_data: dict[str, Any] = {
             "invoice_id": f"INV-{random.randint(10000, 99999)}",
             "vendor_name": vendor_name,
             "amount": amount,

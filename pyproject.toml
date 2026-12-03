@@ -1,0 +1,46 @@
+[project]
+name = "invoice-fraud-detector-service"
+version = "0.1.0"
+description = "An end-to-end Machine Learning service that detects fraudulent invoices using XGBoost."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "faker==40.5.1",
+    "flask==3.1.3",
+    "flask-cors==6.0.5",
+    "imbalanced-learn==0.14.1",
+    "joblib==1.5.3",
+    "numpy==2.2.6",
+    "pandas==2.3.3",
+    "pydantic==2.12.5",
+    "pydantic-core==2.41.5",
+    "requests==2.34.2",
+    "scikit-learn==1.7.2",
+    "xgboost==3.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.0",
+    "pytest-cov>=7.0.0",
+    "pytest-mock>=3.17.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+addopts = [
+    "-v",
+    "-ra",
+    "--cov=.",
+    "--cov-report=term-missing"
+]
+
+norecursedirs = [
+    "venv",
+    ".git"
+]
+
+markers = [
+    "slow: marks tests as slow",
+]
